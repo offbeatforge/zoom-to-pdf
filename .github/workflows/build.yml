@@ -1,0 +1,51 @@
+name: Build Windows Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build EXE & Installer (Windows)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python and dependencies
+        run: |
+          uv python install
+          uv sync --frozen
+          uv pip install pyinstaller
+
+      - name: Run tests and build Zoom2PDF.exe
+        run: uv run python build_exe.py
+
+      - name: Build Inno Setup installer and checksums
+        run: uv run python build_installer.py
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zoom2pdf-windows-build
+          path: |
+            dist/Zoom2PDF/Zoom2PDF.exe
+            release/Zoom2PDF_Setup_*.exe
+            release/SHA256SUMS.txt
+          if-no-files-found: error
