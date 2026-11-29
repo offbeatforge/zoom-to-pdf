@@ -31,14 +31,14 @@ jobs:
       - name: Install Python and dependencies
         run: |
           uv python install
-          uv sync --frozen
+          uv sync --frozen --no-install-project
           uv pip install pyinstaller
 
       - name: Run tests and build Zoom2PDF.exe
-        run: uv run python build_exe.py
+        run: .venv\Scripts\python.exe build_exe.py
 
       - name: Build Inno Setup installer and checksums
-        run: uv run python build_installer.py
+        run: .venv\Scripts\python.exe build_installer.py
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
