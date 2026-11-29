@@ -1,0 +1,27 @@
+# Secrets & local settings
+api_keys.dpapi
+*.dpapi
+gui_settings.json
+.env
+
+# Python & venv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build & release artifacts
+build/
+dist/
+release/
+*.exe
+
+# Local & IDE
+Прочее/
+.work/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+Desktop.ini
