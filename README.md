@@ -30,6 +30,25 @@ Built by **Offbeat Forge (Evgeny Traper)**.
 2. Make sure [**FFmpeg**](https://ffmpeg.org/download.html) (`ffmpeg` and `ffprobe`) is installed and available in your Windows `PATH`.
 3. Run `Zoom2PDF.exe`, choose **Zoom link** or **Local video**, pick a processing mode, and click **Generate PDF**.
 
+---
+
+### Windows SmartScreen & SHA-256 Verification
+
+Because `Zoom2PDF_Setup_*.exe` is not yet signed with a commercial code-signing certificate, Windows Defender SmartScreen may display a **"Windows protected your PC"** warning on first launch. The application is completely open-source under **GNU AGPL-3.0** and built directly from this repository via GitHub Actions.
+
+- **Bypassing SmartScreen:** Click **More info** in the warning dialog, then click **Run anyway**.
+- **Verifying file integrity (SHA-256):** Download `SHA256SUMS.txt` from the same [GitHub Release](https://github.com/offbeatforge/zoom-to-pdf/releases) and verify the installer hash in Windows Command Prompt (`cmd`) or PowerShell before running it:
+
+```cmd
+certutil -hashfile Zoom2PDF_Setup_1.0.0.exe SHA256
+```
+
+```powershell
+Get-FileHash .\Zoom2PDF_Setup_1.0.0.exe -Algorithm SHA256
+```
+
+Confirm that the printed SHA-256 string matches the corresponding line in `SHA256SUMS.txt`.
+
 ### Optional System Enhancements
 
 - **GPU Acceleration:** An NVIDIA GPU with CUDA libraries significantly speeds up `faster-whisper` transcription and video frame decoding.
