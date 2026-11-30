@@ -8,6 +8,12 @@
 
 Built by **Offbeat Forge (Evgeny Traper)**.
 
+<!-- ZOOM2PDF_GUI_SCREENSHOT_START -->
+<p align="center">
+  <img src="assets/screenshots/gui_main_window.png" alt="Zoom to PDF v1.0.0 main window" width="760" />
+</p>
+<!-- ZOOM2PDF_GUI_SCREENSHOT_END -->
+
 ---
 
 ## Key Features
@@ -23,6 +29,40 @@ Built by **Offbeat Forge (Evgeny Traper)**.
 - **Local Privacy:** Media processing runs locally on your PC, and saved LLM API keys are encrypted per-user via Windows DPAPI.
 
 ---
+
+<!-- ZOOM2PDF_SAMPLE_PDF_START -->
+## Sample PDF Output
+
+Generated from a sample lecture (*Introduction to Machine Learning — Lecture 03*) using **Hybrid mode** (`Whisper large-v3` + `Gemini` proofreading + matched `.pptx` slides):
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/pdf_page_1_overview.png" alt="Sample PDF Page 1 — Header, Metadata Table, Privacy Notice, Slide 1 & Transcript" width="100%" /><br />
+      <sub><b>Page 1:</b> Gradient header, session metadata table, privacy notice, Slide 1, and timestamped transcript</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/pdf_page_2_slides_bidi.png" alt="Sample PDF Page 2 — Slide 2, BiDi Hebrew/English Speakers & Discussion Divider" width="100%" /><br />
+      <sub><b>Page 2:</b> Slide 2, bidirectional Hebrew/English speaker turns, and camera-only discussion divider</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>View close-up detail crops (metadata header &amp; BiDi discussion block)</b></summary>
+<br />
+<p align="center">
+  <img src="assets/screenshots/pdf_header_metadata_crop.png" alt="Close-up of PDF header, metadata table, privacy notice, and first slide frame" width="820" /><br />
+  <sub>Session metadata table with clickable Zoom recording link, privacy notice banner, and full-width slide frame</sub>
+</p>
+<p align="center">
+  <img src="assets/screenshots/pdf_bidi_divider_crop.png" alt="Close-up of bidirectional Hebrew/English speaker names and Discussion / Camera Only divider" width="820" /><br />
+  <sub>Automatic RTL alignment for Hebrew speaker names alongside English transcript and camera-only discussion divider</sub>
+</p>
+</details>
+
+---
+<!-- ZOOM2PDF_SAMPLE_PDF_END -->
 
 ## Quick Start
 
