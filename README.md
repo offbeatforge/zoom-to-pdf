@@ -98,14 +98,30 @@ Confirm that the printed SHA-256 string matches the corresponding line in `SHA25
 
 ## Running from Source
 
-```bash
-git clone https://github.com/offbeatforge/zoom-to-pdf.git
+### Prerequisites
+
+- **Windows 10/11 (64-bit)**
+- [**uv**](https://docs.astral.sh/uv/) (Python package & environment manager)
+- [**FFmpeg**](https://ffmpeg.org/download.html) (`ffmpeg` and `ffprobe` available in `PATH`)
+
+### Setup & Launch (`cmd`)
+
+```cmd
+git clone [https://github.com/offbeatforge/zoom-to-pdf.git](https://github.com/offbeatforge/zoom-to-pdf.git)
 cd zoom-to-pdf
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python zoom_lecture_pipeline.py
+uv python install
+uv sync --frozen --no-install-project
+.venv\Scripts\python.exe zoom_lecture_pipeline.py
 ```
+
+> **Note:** Use `--no-install-project` and invoke scripts directly via `.venv\Scripts\python.exe` instead of `uv run`.
+
+### Verification & Local Build
+
+- **Run DPAPI key-storage tests:** `.venv\Scripts\python.exe test_key_security.py`
+- **Build executable & installer:** install PyInstaller (`uv pip install pyinstaller`), then run `.venv\Scripts\python.exe build_exe.py` and `.venv\Scripts\python.exe build_installer.py` (requires [Inno Setup 6](https://jrsoftware.org/isinfo.php)).
+
+For module layout, data flow, and CI/CD build invariants, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ---
 
